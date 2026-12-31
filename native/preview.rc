@@ -1,0 +1,46 @@
+// Included from app.rc. Create just the controls needed by this document.
+105 DIALOG 0, 0, 342, 226
+STYLE BASESTYLE | DS_MODALFRAME
+CAPTION "本地预览与编辑"
+FONT 9, "MS Shell Dlg"
+BEGIN
+    EDITTEXT 50, 6, 5, 330, 14, ES_READONLY | ES_AUTOHSCROLL
+    LTEXT "", 51, 7, 177, 328, 12, 0x80
+    LTEXT "", 59, 7, 189, 328, 12, 0x80
+    PUSHBUTTON "关闭", 2, 288, 204, 48, 16
+END
+
+205 DIALOG 0, 0, 342, 226
+STYLE BASESTYLE | DS_MODALFRAME
+CAPTION "Local preview and editing"
+FONT 8, "MS Shell Dlg"
+BEGIN
+    EDITTEXT 50, 6, 5, 330, 14, ES_READONLY | ES_AUTOHSCROLL
+    LTEXT "", 51, 7, 177, 328, 12, 0x80
+    LTEXT "", 59, 7, 189, 328, 12, 0x80
+    PUSHBUTTON "Close", 2, 288, 204, 48, 16
+END
+
+108 DIALOG 0, 0, 342, 222
+STYLE BASESTYLE | DS_MODALFRAME
+CAPTION "编辑并另存副本"
+FONT 9, "MS Shell Dlg"
+BEGIN
+    LTEXT "", 61, 6, 6, 330, 24, 0x80
+    EDITTEXT 62, 6, 31, 330, 147, ES_MULTILINE | ES_WANTRETURN | ES_AUTOVSCROLL | WS_VSCROLL | WS_TABSTOP
+    LTEXT "只保存为新文件，原件不变。最多 24 KiB。", -1, 7, 181, 328, 12
+    DEFPUSHBUTTON "另存副本(&S)", 1, 199, 198, 77, 17
+    PUSHBUTTON "取消", 2, 282, 198, 54, 17
+END
+
+208 DIALOG 0, 0, 342, 222
+STYLE BASESTYLE | DS_MODALFRAME
+CAPTION "Edit and save a copy"
+FONT 8, "MS Shell Dlg"
+BEGIN
+    LTEXT "", 61, 6, 6, 330, 24, 0x80
+    EDITTEXT 62, 6, 31, 330, 147, ES_MULTILINE | ES_WANTRETURN | ES_AUTOVSCROLL | WS_VSCROLL | WS_TABSTOP
+    LTEXT "Save to a new file only. The original stays intact. Limit 24 KiB.", -1, 7, 181, 328, 12
+    DEFPUSHBUTTON "&Save a copy", 1, 199, 198, 77, 17
+    PUSHBUTTON "Cancel", 2, 282, 198, 54, 17
+END

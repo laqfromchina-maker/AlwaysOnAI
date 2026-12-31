@@ -1,0 +1,217 @@
+#pragma code_page(65001)
+// Plain USER32 dialogs. No Common Controls v6, browser or custom painting.
+#define WS_POPUP 0x80000000
+#define WS_CAPTION 0x00C00000
+#define WS_SYSMENU 0x00080000
+#define WS_THICKFRAME 0x00040000
+#define WS_MINIMIZEBOX 0x00020000
+#define WS_MAXIMIZEBOX 0x00010000
+#define WS_VSCROLL 0x00200000
+#define WS_TABSTOP 0x00010000
+#define ES_MULTILINE 0x0004
+#define ES_READONLY 0x0800
+#define ES_WANTRETURN 0x1000
+#define ES_AUTOVSCROLL 0x0040
+#define ES_AUTOHSCROLL 0x0080
+#define ES_PASSWORD 0x0020
+#define CBS_DROPDOWN 2
+#define CBS_DROPDOWNLIST 3
+#define DS_CENTER 0x0800
+#define DS_SETFONT 0x0040
+#define DS_MODALFRAME 0x0080
+#define DS_SETFOREGROUND 0x0200
+#define WS_EX_TOPMOST 0x00000008
+#define SS_END_ELLIPSIS 0x00004000
+#define BASESTYLE WS_POPUP | WS_CAPTION | WS_SYSMENU | DS_CENTER | DS_SETFONT
+#define DISPLAY ES_MULTILINE | ES_READONLY | ES_AUTOVSCROLL | WS_VSCROLL
+
+101 DIALOG 0, 0, 372, 245
+STYLE BASESTYLE | WS_MINIMIZEBOX | WS_MAXIMIZEBOX | WS_THICKFRAME
+CAPTION "AlwaysOn AI"
+FONT 9, "MS Shell Dlg"
+BEGIN
+    PUSHBUTTON "<", 28, 6, 5, 17, 16
+    PUSHBUTTON "设置(&G)", 30, 6, 190, 83, 16
+    LTEXT "最近对话", 29, 6, 27, 83, 12, 0x80
+    LISTBOX 27, 6, 42, 83, 138, WS_TABSTOP | WS_VSCROLL | 0x0101
+    LTEXT "模型", 10, 6, 8, 132, 12, 0x80 | SS_END_ELLIPSIS
+    PUSHBUTTON "分支/回退(&B)", 31, 85, 5, 55, 16
+    PUSHBUTTON "打开(&P)", 26, 141, 5, 47, 16
+    PUSHBUTTON "对话目录(&H)", 25, 192, 5, 59, 16
+    PUSHBUTTON "模型设置(&M)", 11, 255, 5, 58, 16
+    PUSHBUTTON "+ 新对话(&N)", 12, 317, 5, 49, 16
+    PUSHBUTTON "工作目录(&D)", 13, 6, 25, 58, 16
+    EDITTEXT 14, 68, 26, 194, 14, ES_READONLY | ES_AUTOHSCROLL
+    COMBOBOX 15, 266, 26, 100, 80, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    EDITTEXT 16, 6, 45, 360, 131, DISPLAY
+    EDITTEXT 17, 6, 180, 300, 40, ES_MULTILINE | ES_WANTRETURN | ES_AUTOVSCROLL | WS_VSCROLL
+    DEFPUSHBUTTON "发送(&S)", 1, 310, 180, 56, 18
+    PUSHBUTTON "停止(&T)", 18, 310, 202, 56, 18
+    LTEXT "", 19, 6, 226, 360, 15, 0x80
+    LTEXT "", 32, 6, 207, 100, 14, 0x80 | SS_END_ELLIPSIS
+END
+
+104 DIALOG 0, 0, 344, 228
+STYLE BASESTYLE | DS_MODALFRAME
+CAPTION "对话目录"
+FONT 9, "MS Shell Dlg"
+BEGIN
+    COMBOBOX 45, 7, 6, 74, 65, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    COMBOBOX 46, 86, 6, 112, 90, CBS_DROPDOWN | WS_VSCROLL | WS_TABSTOP | 0x40
+    PUSHBUTTON "筛选", 47, 202, 5, 40, 16
+    PUSHBUTTON "最新(&F)", 42, 246, 5, 43, 16
+    PUSHBUTTON "更早(&P)", 43, 293, 5, 44, 16
+    LISTBOX 40, 7, 26, 330, 97, WS_TABSTOP | WS_VSCROLL | 0x0101
+    LTEXT "本机问答记录", 44, 7, 126, 330, 11, 0x80
+    LTEXT "标题", -1, 7, 143, 31, 11
+    EDITTEXT 48, 39, 141, 235, 14, ES_AUTOHSCROLL
+    LTEXT "分组", -1, 7, 161, 31, 11
+    EDITTEXT 49, 39, 159, 235, 14, ES_AUTOHSCROLL
+    PUSHBUTTON "保存(&S)", 50, 278, 141, 59, 32
+    LTEXT "修改标题和分组后点保存。清空分组可移出该组。打开后恢复最低权限，后续按上下文设置发送历史。", -1, 7, 177, 330, 22
+    PUSHBUTTON "置顶", 51, 7, 204, 53, 17
+    PUSHBUTTON "归档", 52, 64, 204, 53, 17
+    PUSHBUTTON "删除(&D)", 41, 121, 204, 49, 17
+    DEFPUSHBUTTON "打开", 1, 230, 204, 51, 17
+    PUSHBUTTON "关闭", 2, 285, 204, 52, 17
+END
+
+102 DIALOG 0, 0, 306, 225
+STYLE BASESTYLE | DS_MODALFRAME
+CAPTION "模型设置"
+FONT 9, "MS Shell Dlg"
+BEGIN
+    LTEXT "最近使用", -1, 7, 10, 51, 12
+    COMBOBOX 20, 61, 7, 236, 94, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT "接口全址", -1, 7, 33, 51, 12
+    COMBOBOX 21, 61, 30, 236, 72, CBS_DROPDOWN | WS_VSCROLL | WS_TABSTOP | 0x40
+    LTEXT "模型 ID", -1, 7, 56, 51, 12
+    COMBOBOX 22, 61, 53, 168, 104, CBS_DROPDOWN | WS_VSCROLL | WS_TABSTOP | 0x40
+    PUSHBUTTON "识别模型(&L)", 63, 233, 52, 64, 16
+    LTEXT "API 密钥", -1, 7, 79, 51, 12
+    EDITTEXT 23, 61, 76, 236, 15, ES_AUTOHSCROLL | ES_PASSWORD
+    AUTOCHECKBOX "启用本地工具", 24, 61, 95, 96, 13
+    AUTOCHECKBOX "允许委派子智能体（仅分析）", 62, 159, 95, 140, 13
+    LTEXT "推理强度", -1, 7, 118, 51, 12
+    COMBOBOX 60, 61, 115, 80, 90, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT "上下文 (tokens)", -1, 148, 118, 73, 12
+    COMBOBOX 61, 223, 115, 74, 126, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT "", 65, 7, 134, 292, 12, 0x80 | SS_END_ELLIPSIS
+    AUTOCHECKBOX "接近上限自动压缩上下文（会额外调用一次模型）", 66, 7, 146, 292, 12
+    LTEXT "本地估算并预留回复空间，实际窗口由服务商限制。指定推理强度需支持 reasoning_effort。委派会额外调用模型。", -1, 7, 159, 292, 22
+    LTEXT "仅保存接口和偏好。问答及工具结果会发给所选服务。", -1, 7, 181, 292, 11
+    LTEXT "填写 Chat Completions 全址和密钥后可识别模型。", 64, 7, 192, 292, 11, 0x80 | SS_END_ELLIPSIS
+    DEFPUSHBUTTON "确定", 1, 189, 204, 51, 17
+    PUSHBUTTON "取消", 2, 246, 204, 51, 17
+END
+
+103 DIALOG 0, 0, 324, 220
+STYLE BASESTYLE | DS_MODALFRAME | DS_SETFOREGROUND
+EXSTYLE WS_EX_TOPMOST
+CAPTION "操作审批"
+FONT 9, "MS Shell Dlg"
+BEGIN
+    LTEXT "", 30, 7, 7, 310, 13, 0x80
+    EDITTEXT 31, 7, 22, 310, 166, DISPLAY | WS_TABSTOP
+    DEFPUSHBUTTON "拒绝并停止", 2, 187, 195, 61, 18
+    PUSHBUTTON "仅允许这次", 1, 254, 195, 63, 18
+END
+
+// ASCII-only English dialog resources.
+201 DIALOG 0, 0, 342, 222
+STYLE BASESTYLE | WS_MINIMIZEBOX | WS_MAXIMIZEBOX | WS_THICKFRAME
+CAPTION "AlwaysOn AI"
+FONT 8, "MS Shell Dlg"
+BEGIN
+    PUSHBUTTON "<", 28, 6, 5, 17, 16
+    PUSHBUTTON "Settin&gs", 30, 6, 190, 83, 16
+    LTEXT "Recent chats", 29, 6, 27, 83, 12, 0x80
+    LISTBOX 27, 6, 42, 83, 138, WS_TABSTOP | WS_VSCROLL | 0x0101
+    LTEXT "Model", 10, 6, 8, 102, 12, 0x80 | SS_END_ELLIPSIS
+    PUSHBUTTON "&Branch...", 31, 56, 5, 54, 16
+    PUSHBUTTON "O&pen file", 26, 111, 5, 47, 16
+    PUSHBUTTON "&History...", 25, 162, 5, 59, 16
+    PUSHBUTTON "&Model...", 11, 225, 5, 58, 16
+    PUSHBUTTON "+ &New chat", 12, 287, 5, 49, 16
+    PUSHBUTTON "&Directory...", 13, 6, 25, 58, 16
+    EDITTEXT 14, 68, 26, 164, 14, ES_READONLY | ES_AUTOHSCROLL
+    COMBOBOX 15, 236, 26, 100, 80, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    EDITTEXT 16, 6, 45, 330, 108, DISPLAY
+    EDITTEXT 17, 6, 157, 270, 40, ES_MULTILINE | ES_WANTRETURN | ES_AUTOVSCROLL | WS_VSCROLL
+    DEFPUSHBUTTON "&Send", 1, 280, 157, 56, 18
+    PUSHBUTTON "S&top", 18, 280, 179, 56, 18
+    LTEXT "", 19, 6, 203, 330, 16, 0x80
+    LTEXT "", 32, 6, 207, 100, 14, 0x80 | SS_END_ELLIPSIS
+END
+
+202 DIALOG 0, 0, 306, 226
+STYLE BASESTYLE | DS_MODALFRAME
+CAPTION "Model settings"
+FONT 8, "MS Shell Dlg"
+BEGIN
+    LTEXT "Recent", -1, 7, 10, 51, 12
+    COMBOBOX 20, 61, 7, 236, 94, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT "Full URL", -1, 7, 33, 51, 12
+    COMBOBOX 21, 61, 30, 236, 72, CBS_DROPDOWN | WS_VSCROLL | WS_TABSTOP | 0x40
+    LTEXT "Model ID", -1, 7, 56, 51, 12
+    COMBOBOX 22, 61, 53, 168, 104, CBS_DROPDOWN | WS_VSCROLL | WS_TABSTOP | 0x40
+    PUSHBUTTON "&List models", 63, 233, 52, 64, 16
+    LTEXT "API key", -1, 7, 79, 51, 12
+    EDITTEXT 23, 61, 76, 236, 15, ES_AUTOHSCROLL | ES_PASSWORD
+    AUTOCHECKBOX "Enable local tools", 24, 61, 95, 96, 13
+    AUTOCHECKBOX "Allow subagents (analysis only)", 62, 159, 95, 140, 13
+    LTEXT "Reasoning", -1, 7, 118, 51, 12
+    COMBOBOX 60, 61, 115, 80, 90, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT "Context (tokens)", -1, 148, 118, 73, 12
+    COMBOBOX 61, 223, 115, 74, 126, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT "", 65, 7, 134, 292, 12, 0x80 | SS_END_ELLIPSIS
+    AUTOCHECKBOX "Auto-compress context near the limit (one extra model call)", 66, 7, 146, 292, 12
+    LTEXT "Local estimates reserve reply space. Provider limits apply. Check reasoning_effort support. Delegation adds model calls.", -1, 7, 159, 292, 22
+    LTEXT "Keys stay in memory. Messages and results go to your provider.", -1, 7, 181, 292, 11
+    LTEXT "Enter your full Chat Completions URL and key to list models.", 64, 7, 192, 292, 11, 0x80 | SS_END_ELLIPSIS
+    DEFPUSHBUTTON "OK", 1, 189, 205, 51, 17
+    PUSHBUTTON "Cancel", 2, 246, 205, 51, 17
+END
+
+203 DIALOG 0, 0, 324, 220
+STYLE BASESTYLE | DS_MODALFRAME | DS_SETFOREGROUND
+EXSTYLE WS_EX_TOPMOST
+CAPTION "Review action"
+FONT 8, "MS Shell Dlg"
+BEGIN
+    LTEXT "", 30, 7, 7, 310, 13, 0x80
+    EDITTEXT 31, 7, 22, 310, 166, DISPLAY | WS_TABSTOP
+    DEFPUSHBUTTON "Deny and stop", 2, 160, 195, 78, 18
+    PUSHBUTTON "Allow once", 1, 244, 195, 73, 18
+END
+
+204 DIALOG 0, 0, 344, 228
+STYLE BASESTYLE | DS_MODALFRAME
+CAPTION "Chat history"
+FONT 8, "MS Shell Dlg"
+BEGIN
+    COMBOBOX 45, 7, 6, 74, 65, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    COMBOBOX 46, 86, 6, 112, 90, CBS_DROPDOWN | WS_VSCROLL | WS_TABSTOP | 0x40
+    PUSHBUTTON "Filter", 47, 202, 5, 40, 16
+    PUSHBUTTON "&First", 42, 246, 5, 43, 16
+    PUSHBUTTON "Older", 43, 293, 5, 44, 16
+    LISTBOX 40, 7, 26, 330, 97, WS_TABSTOP | WS_VSCROLL | 0x0101
+    LTEXT "Saved chats", 44, 7, 126, 330, 11, 0x80
+    LTEXT "Title", -1, 7, 143, 31, 11
+    EDITTEXT 48, 39, 141, 235, 14, ES_AUTOHSCROLL
+    LTEXT "Group", -1, 7, 161, 31, 11
+    EDITTEXT 49, 39, 159, 235, 14, ES_AUTOHSCROLL
+    PUSHBUTTON "&Save", 50, 278, 141, 59, 32
+    LTEXT "Save title and group changes. Clear the group to ungroup. Opening resets permissions. Context settings control how much history is sent.", -1, 7, 177, 330, 22
+    PUSHBUTTON "Pin", 51, 7, 204, 53, 17
+    PUSHBUTTON "Archive", 52, 64, 204, 53, 17
+    PUSHBUTTON "&Delete", 41, 121, 204, 49, 17
+    DEFPUSHBUTTON "Open", 1, 230, 204, 51, 17
+    PUSHBUTTON "Close", 2, 285, 204, 52, 17
+END
+
+#include "preview.rc"
+#include "instructions.rc"
+#include "turns.rc"
+#include "preferences.rc"
+#include "backup.rc"

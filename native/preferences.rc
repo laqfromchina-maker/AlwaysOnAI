@@ -1,0 +1,49 @@
+109 DIALOG 0, 0, 344, 229
+STYLE BASESTYLE | DS_MODALFRAME
+CAPTION "设置"
+FONT 9, "MS Shell Dlg"
+BEGIN
+    PUSHBUTTON "模型设置与 API 识别(&M)...", 70, 7, 6, 161, 18
+    PUSHBUTTON "全局规则 AGENT.md(&G)...", 71, 175, 6, 162, 18
+    LTEXT "界面语言(&L)", -1, 8, 34, 62, 12
+    COMBOBOX 72, 74, 31, 116, 67, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT "重新启动程序后生效", -1, 197, 34, 140, 12
+    AUTOCHECKBOX "我登录 Windows 时自动启动此程序(&A)", 73, 8, 53, 328, 13
+    LTEXT "仅对当前 Windows 账户生效。移动程序前请先关闭此项。", 80, 9, 68, 327, 12, 0x80
+    GROUPBOX "对话保存位置", -1, 7, 84, 330, 114
+    EDITTEXT 74, 15, 97, 314, 15, ES_READONLY | ES_AUTOHSCROLL | WS_TABSTOP
+    PUSHBUTTON "更改目录(&C)...", 75, 15, 117, 152, 16
+    PUSHBUTTON "恢复默认目录(&D)", 76, 173, 117, 156, 16
+    PUSHBUTTON "备份(&B)...", 77, 15, 138, 77, 16
+    PUSHBUTTON "恢复(&R)...", 78, 97, 138, 77, 16
+    PUSHBUTTON "迁移旧版明文对话(&I)...", 79, 179, 138, 150, 16
+    LTEXT "对话由当前 Windows 账户加密。换电脑或重装前请先备份并保管好备份密码。系统不支持账户加密时不自动保存。", -1, 15, 160, 314, 34
+    LTEXT "目录和备份操作立即生效。", -1, 8, 207, 194, 14
+    DEFPUSHBUTTON "保存(&S)", 1, 219, 204, 56, 18
+    PUSHBUTTON "取消", 2, 281, 204, 56, 18
+END
+
+209 DIALOG 0, 0, 344, 229
+STYLE BASESTYLE | DS_MODALFRAME
+CAPTION "Settings"
+FONT 8, "MS Shell Dlg"
+BEGIN
+    PUSHBUTTON "&Model and API detection...", 70, 7, 6, 161, 18
+    PUSHBUTTON "&Global rules (AGENT.md)...", 71, 175, 6, 162, 18
+    LTEXT "&Language", -1, 8, 34, 62, 12
+    COMBOBOX 72, 74, 31, 116, 67, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT "Takes effect on next launch", -1, 197, 34, 140, 12
+    AUTOCHECKBOX "Start this &app when I sign in to Windows", 73, 8, 53, 328, 13
+    LTEXT "Applies to this Windows account. Turn it off before moving the program.", 80, 9, 68, 327, 12, 0x80
+    GROUPBOX "Chat storage", -1, 7, 84, 330, 114
+    EDITTEXT 74, 15, 97, 314, 15, ES_READONLY | ES_AUTOHSCROLL | WS_TABSTOP
+    PUSHBUTTON "&Change folder...", 75, 15, 117, 152, 16
+    PUSHBUTTON "Use &default folder", 76, 173, 117, 156, 16
+    PUSHBUTTON "&Back up...", 77, 15, 138, 77, 16
+    PUSHBUTTON "&Restore...", 78, 97, 138, 77, 16
+    PUSHBUTTON "&Import old plain-text chats...", 79, 179, 138, 150, 16
+    LTEXT "Your Windows account encrypts saved chats. Before moving or reinstalling, back up and keep the backup password. Without account encryption, automatic saving is off.", -1, 15, 160, 314, 34
+    LTEXT "Folder and backup actions apply immediately.", -1, 8, 207, 204, 14
+    DEFPUSHBUTTON "&Save", 1, 219, 204, 56, 18
+    PUSHBUTTON "Cancel", 2, 281, 204, 56, 18
+END

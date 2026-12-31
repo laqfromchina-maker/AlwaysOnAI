@@ -1,0 +1,31 @@
+107 DIALOG 0, 0, 326, 217
+STYLE BASESTYLE | DS_MODALFRAME
+CAPTION "对话分支与回退"
+FONT 9, "MS Shell Dlg"
+BEGIN
+    LTEXT "选中要保留的最后一轮。新分支会保留原对话。", -1, 7, 7, 312, 12
+    LISTBOX 70, 7, 21, 312, 61, WS_TABSTOP | WS_VSCROLL | 0x0101
+    LTEXT "", 75, 7, 86, 312, 12, 0x80
+    EDITTEXT 71, 7, 100, 312, 82, DISPLAY | WS_TABSTOP
+    PUSHBUTTON "向前(&P)", 72, 7, 191, 42, 18
+    PUSHBUTTON "向后(&N)", 73, 53, 191, 42, 18
+    DEFPUSHBUTTON "新分支(&B)", 1, 128, 191, 66, 18
+    PUSHBUTTON "回退(&R)...", 74, 198, 191, 66, 18
+    PUSHBUTTON "取消", 2, 268, 191, 51, 18
+END
+
+207 DIALOG 0, 0, 326, 217
+STYLE BASESTYLE | DS_MODALFRAME
+CAPTION "Branch or roll back chat"
+FONT 8, "MS Shell Dlg"
+BEGIN
+    LTEXT "Select the last turn to keep. A new branch leaves the original intact.", -1, 7, 7, 312, 12
+    LISTBOX 70, 7, 21, 312, 61, WS_TABSTOP | WS_VSCROLL | 0x0101
+    LTEXT "", 75, 7, 86, 312, 12, 0x80
+    EDITTEXT 71, 7, 100, 312, 82, DISPLAY | WS_TABSTOP
+    PUSHBUTTON "&Previous", 72, 7, 191, 42, 18
+    PUSHBUTTON "&Next", 73, 53, 191, 42, 18
+    DEFPUSHBUTTON "New &branch", 1, 128, 191, 66, 18
+    PUSHBUTTON "&Roll back...", 74, 198, 191, 66, 18
+    PUSHBUTTON "Cancel", 2, 268, 191, 51, 18
+END

@@ -1,0 +1,40 @@
+AlwaysOn AI - third-party materials
+
+Mbed TLS 3.6.8, distributed under the Apache License, Version 2.0.
+https://github.com/Mbed-TLS/mbedtls/releases/tag/mbedtls-3.6.8
+The upstream LICENSE file is included as RCDATA 402 in both executables
+and as LICENSES/mbedtls.txt in the binary archive.
+
+yyjson 0.13.0, MIT license.
+https://github.com/ibireme/yyjson/releases/tag/0.13.0
+The upstream copyright and license notice is included as RCDATA 403 in
+both executables and as LICENSES/yyjson.txt in the binary archive.
+
+Mozilla CA root certificates, Mozilla Public License 2.0.
+https://mozilla.org/MPL/2.0/
+The unmodified PEM bundle, including source information and its license
+notice, is included as RCDATA 401 in both executables.
+https://curl.se/ca/cacert-2026-12-03.pem
+The same bundle is in .cache/vendor/roots.pem in the source archive.
+
+Tiny C Compiler 0.9.27 for Win32, GNU LGPL 2.1. The complete official
+Win32 package is stored as compressed resource 404. The separate compiler
+process and its files are extracted only for a requested build.
+Resource 405 contains COPYING. Corresponding source is included in the
+binary archive under SOURCES and the source archive under .cache/vendor.
+https://bellard.org/tcc/
+https://download.savannah.gnu.org/releases/tinycc/tcc-0.9.27.tar.bz2
+https://download.savannah.gnu.org/releases/tinycc/tcc-0.9.27-win32-bin.zip
+
+miniz 3.0.2, MIT, used to decompress TinyCC and process OOXML packages.
+https://github.com/richgel999/miniz/releases/tag/3.0.2
+See RCDATA 406 and LICENSES/miniz.txt for the license.
+This notice is included as RCDATA 407.
+
+AOA Han Regular is a renamed, modified subset of Fusion Pixel 12px
+zh-Hans (2026.11.10), with missing GB2312 glyphs from Noto Sans SC.
+The font is distributed under the SIL Open Font License 1.1.
+https://github.com/TakWolf/fusion-pixel-font/releases/tag/2026.11.10
+https://github.com/google/fonts/tree/main/ofl/notosanssc
+RCDATA 408 contains the font. RCDATA 409 and LICENSES/Han-OFL.txt
+contain all font copyright and license notices.

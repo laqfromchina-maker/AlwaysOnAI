@@ -1,0 +1,49 @@
+110 DIALOG 0,0,285,112
+STYLE BASESTYLE | DS_MODALFRAME
+CAPTION "对话备份与恢复"
+FONT 9, "MS Shell Dlg"
+BEGIN
+    LTEXT "请输入至少 10 个字符的备份密码。忘记密码将无法恢复。", -1, 8, 7, 270, 23
+    LTEXT "密码", -1, 8, 35, 60, 12
+    EDITTEXT 81, 70, 32, 207, 15, ES_PASSWORD | ES_AUTOHSCROLL
+    LTEXT "重复密码", 83, 8, 55, 60, 12
+    EDITTEXT 82, 70, 52, 207, 15, ES_PASSWORD | ES_AUTOHSCROLL
+    LTEXT "", 84, 8, 71, 268, 12
+    DEFPUSHBUTTON "继续", 1, 163, 88, 54, 17
+    PUSHBUTTON "取消", 2, 223, 88, 54, 17
+END
+
+210 DIALOG 0,0,285,112
+STYLE BASESTYLE | DS_MODALFRAME
+CAPTION "Chat backup and restore"
+FONT 8, "MS Shell Dlg"
+BEGIN
+    LTEXT "Use at least 10 characters. You will need this password to restore the backup.", -1, 8, 7, 270, 23
+    LTEXT "Password", -1, 8, 35, 60, 12
+    EDITTEXT 81, 70, 32, 207, 15, ES_PASSWORD | ES_AUTOHSCROLL
+    LTEXT "Repeat", 83, 8, 55, 60, 12
+    EDITTEXT 82, 70, 52, 207, 15, ES_PASSWORD | ES_AUTOHSCROLL
+    LTEXT "", 84, 8, 71, 268, 12
+    DEFPUSHBUTTON "Continue", 1, 163, 88, 54, 17
+    PUSHBUTTON "Cancel", 2, 223, 88, 54, 17
+END
+
+111 DIALOG 0,0,272,96
+STYLE BASESTYLE | DS_MODALFRAME
+CAPTION "AlwaysOn AI"
+FONT 9, "MS Shell Dlg"
+BEGIN
+    LTEXT "", 85, 8, 8, 256, 56, 0x80
+    PUSHBUTTON "是(&Y)", 6, 87, 71, 54, 17
+    PUSHBUTTON "否(&N)", 7, 149, 71, 54, 17
+    DEFPUSHBUTTON "取消", 2, 211, 71, 54, 17
+END
+
+112 DIALOG 0,0,228,53
+STYLE WS_POPUP | WS_CAPTION | DS_MODALFRAME | DS_CENTER | DS_SETFONT
+CAPTION "AlwaysOn AI"
+FONT 9, "MS Shell Dlg"
+BEGIN
+    CTEXT "", 86, 8, 10, 212, 23
+    CTEXT "...", 87, 8, 33, 212, 13
+END

@@ -1,0 +1,23 @@
+106 DIALOG 0, 0, 338, 218
+STYLE BASESTYLE | DS_MODALFRAME
+CAPTION "全局指令 · AGENT.md"
+FONT 9, "MS Shell Dlg"
+BEGIN
+    LTEXT "这些指令适用于所有对话，会发送给当前模型和子智能体。请勿写入密钥、密码或其他敏感内容。清空后保存可停用。", -1, 7, 6, 324, 25
+    EDITTEXT 61, 7, 34, 324, 141, ES_MULTILINE | ES_WANTRETURN | ES_AUTOVSCROLL | WS_VSCROLL | WS_TABSTOP
+    LTEXT "%APPDATA%\\AlwaysOnAI\\AGENT.md     UTF-8，最多 8 KiB", -1, 7, 179, 324, 12, 0x80
+    DEFPUSHBUTTON "保存(&S)", 1, 217, 195, 54, 16
+    PUSHBUTTON "取消", 2, 277, 195, 54, 16
+END
+
+206 DIALOG 0, 0, 338, 218
+STYLE BASESTYLE | DS_MODALFRAME
+CAPTION "Global instructions - AGENT.md"
+FONT 8, "MS Shell Dlg"
+BEGIN
+    LTEXT "All chats send these instructions to the current model and its subagents. Do not include API keys, passwords or sensitive data. Clear and save to turn them off.", -1, 7, 6, 324, 26
+    EDITTEXT 61, 7, 34, 324, 141, ES_MULTILINE | ES_WANTRETURN | ES_AUTOVSCROLL | WS_VSCROLL | WS_TABSTOP
+    LTEXT "%APPDATA%\\AlwaysOnAI\\AGENT.md     UTF-8, up to 8 KiB", -1, 7, 179, 324, 12, 0x80
+    DEFPUSHBUTTON "&Save", 1, 217, 195, 54, 16
+    PUSHBUTTON "Cancel", 2, 277, 195, 54, 16
+END
