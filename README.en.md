@@ -1,6 +1,6 @@
 # AlwaysOn AI
 
-[简体中文](README.md) · English · [Download v0.1.0](https://github.com/laqfromchina-maker/AlwaysOnAI/releases/tag/v0.1.0) · [Release notes](RELEASE.md)
+[简体中文](README.md) · English · [Download v0.1.1](https://github.com/laqfromchina-maker/AlwaysOnAI/releases/tag/v0.1.1) · [Release notes](RELEASE.md) · [MIT License](LICENSE)
 
 A small desktop agent for Windows XP, written in C with classic Win32 controls. The XP executable is about **1.54 MiB**. Copy one EXE to the target PC and launch it. No separate .NET, Visual C++ redistributable, WebView or Office installation is required.
 
@@ -91,6 +91,10 @@ Build on 64-bit Windows with Visual Studio x86 C/C++ tools and runtime sources, 
 
 Builds go to `build\native` and releases to `dist`. Build checks cover PE headers, imports and CPU instructions. `-Test` runs C and loopback tests and requires WSH. `-Cert` needs Node.js and OpenSSL. `-Bench` needs an isolated desktop. `-Live` prompts for your key and makes potentially billable DeepSeek requests.
 
-## Credits and distribution
+## License and distribution
 
-OpenCode served as a design reference only. No OpenCode source was copied. Consult the [third-party notices](native/docs/NOTICE.txt) and applicable licenses before redistribution. Those licenses apply to their respective materials.
+The original AlwaysOn AI code is available under the [MIT License](LICENSE). Include the copyright and permission notices in copies or substantial portions of the software.
+
+Third-party libraries, TinyCC, fonts and root certificates retain their own licenses. See the [third-party notices](native/docs/NOTICE.txt). Both release archives include `LICENSE` and `RELEASE.md` at the root. The binary archive includes third-party notices and license texts under `LICENSES` and TinyCC source under `SOURCES`.
+
+OpenCode served as a design reference only. No OpenCode source was copied.

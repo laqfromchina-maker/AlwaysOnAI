@@ -22,6 +22,8 @@ function Write-SeedZip([string]$Name, [hashtable]$Files) {
     } finally { $stream.Dispose() }
 }
 $package=@{
+    'LICENSE'="$PSScriptRoot\LICENSE"
+    'RELEASE.md'="$PSScriptRoot\RELEASE.md"
     'LICENSES/Han-OFL.txt'="$PSScriptRoot\native\fonts\OFL.txt"
     'LICENSES/tcc-COPYING.txt'="$PSScriptRoot\native\docs\tcc-COPYING.txt"
     'LICENSES/miniz.txt'="$vendor\miniz-3.0.2\LICENSE"
@@ -45,7 +47,7 @@ Write-SeedZip 'AlwaysOnAI-native.zip' $package
 
 # Native project, regression tests and pinned inputs for an offline build.
 $source=@{}
-foreach($name in 'README.md','README.en.md','RELEASE.md','docs/xp-chat.png','docs/xp-settings.png','docs/xp-sheet.png','build.ps1','release.ps1','rebuild.cmd','.gitignore','.gitattributes'){
+foreach($name in 'LICENSE','README.md','README.en.md','RELEASE.md','docs/xp-chat.png','docs/xp-settings.png','docs/xp-sheet.png','build.ps1','release.ps1','rebuild.cmd','.gitignore','.gitattributes'){
     $source[$name]=Join-Path $PSScriptRoot $name
 }
 foreach($file in (Get-ChildItem -LiteralPath "$PSScriptRoot\native" -File -Recurse)){

@@ -1,6 +1,6 @@
 # AlwaysOn AI
 
-简体中文 · [English](README.en.md) · [下载 v0.1.0](https://github.com/laqfromchina-maker/AlwaysOnAI/releases/tag/v0.1.0) · [版本说明](RELEASE.md)
+简体中文 · [English](README.en.md) · [下载 v0.1.1](https://github.com/laqfromchina-maker/AlwaysOnAI/releases/tag/v0.1.1) · [版本说明](RELEASE.md) · [MIT 许可](LICENSE)
 
 面向 Windows XP 的轻量桌面智能体。XP 版约 **1.54 MiB**，用原生 C 和经典 Win32 控件实现。把一个 EXE 复制到电脑上就能打开，免装 .NET、VC++ 可再发行包、WebView 和 Office。
 
@@ -91,6 +91,10 @@ QEMU 测试机使用单个 Pentium III、1,024 MiB 内存和 640×480 桌面，�
 
 构建产物在 `build\native`，发布文件在 `dist`。构建检查 PE 头、静态导入和 CPU 指令。`-Test` 需要允许 WSH，在开发机运行 C 测试和回环请求。`-Cert` 需要 Node.js 和 OpenSSL，`-Bench` 需要能创建隔离桌面。`-Live` 会提示输入自己的密钥，发起可能计费的 DeepSeek 请求。
 
-## 来源与分发
+## 许可与分发
 
-OpenCode 仅作交互设计参考，未复制其源码。重新分发时请查阅[第三方声明](native/docs/NOTICE.txt)及对应许可。第三方许可只适用于各自材料。
+AlwaysOn AI 的原创代码采用 [MIT 许可](LICENSE)。分发副本或其中的实质性部分时，请保留版权和许可声明。
+
+第三方库、TinyCC、字体和根证书仍适用各自的许可，详见[第三方声明](native/docs/NOTICE.txt)。两个发布压缩包的根目录都含有 `LICENSE` 和 `RELEASE.md`。二进制包中的 `LICENSES` 和 `SOURCES` 目录提供第三方声明、相关许可和 TinyCC 源码。
+
+OpenCode 仅作交互设计参考，未复制其源码。
